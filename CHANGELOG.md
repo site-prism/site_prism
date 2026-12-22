@@ -11,6 +11,13 @@
 
 ### Security
 
+## [6.1] - 2026-12-22
+### Changed
+- Increased the minimum capybara version to the latest stable release (v3.40.0) ([luke-hill])
+- Adds in the monkeypatch that is used across various sites to stop the capybara/chrome issue from chrome v158
+- Use require_relative for the internal DSL files to speed up gem ([luke-hill])
+- Removed the `base64` runtime dependency, the URL matcher now builds its placeholders from a SHA1 hex digest ([luke-hill])
+
 ## [6.0.1] - 2026-06-25
 ### Fixed
 - `#run_load_validations` was incorrectly resolving / caching `loaded` states for pages and sections, this has now
@@ -1169,7 +1176,8 @@ past, but now we're looking to host multiple co-dependent gems from this new org
 - First release!
 
 <!-- Releases -->
-[main]:       https://github.com/site-prism/site_prism/compare/v6.0.1...HEAD
+[main]:       https://github.com/site-prism/site_prism/compare/v6.1...HEAD
+[6.1]:        https://github.com/site-prism/site_prism/compare/v6.0.1...v6.1
 [6.0.1]:      https://github.com/site-prism/site_prism/compare/v6.0...v6.0.1
 [6.0]:        https://github.com/site-prism/site_prism/compare/v5.2...v6.0
 [5.2]:        https://github.com/site-prism/site_prism/compare/v5.1.1...v5.2

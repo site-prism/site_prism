@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'digest'
-require 'base64'
 
 module SitePrism
   # [SitePrism::AddressableUrlMatcher]
@@ -135,10 +134,9 @@ module SitePrism
       (prefix && prefix[1]) || ''
     end
 
-    # Generate a repeatable 5 character uniform alphabetical nonsense string to allow parsing as a URI
+    # Generate a repeatable 6 character uniform alphabetical nonsense string to allow parsing as a URI
     def substitution_value(index)
-      sha = Digest::SHA1.digest(index.to_s)
-      Base64.urlsafe_encode64(sha).gsub(/[^A-Za-z]/, '')[0..5]
+      Digest::SHA1.hexdigest(index.to_s).tr('0-9', 'g-p')[0..5]
     end
 
     def component_names

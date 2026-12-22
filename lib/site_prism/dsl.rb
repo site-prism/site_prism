@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-require 'site_prism/dsl/builder'
-require 'site_prism/dsl/methods'
-require 'site_prism/dsl/locators'
-require 'site_prism/dsl/validator'
+require_relative 'dsl/builder'
+require_relative 'dsl/methods'
+require_relative 'dsl/locators'
+require_relative 'dsl/validator'
 
 module SitePrism
   # [SitePrism::DSL]
