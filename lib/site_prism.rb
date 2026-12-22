@@ -7,6 +7,7 @@ require 'capybara/dsl'
 require 'forwardable'
 
 require 'site_prism/addressable_url_matcher'
+require 'site_prism/capybara_patch'
 require 'site_prism/deprecator'
 require 'site_prism/dsl'
 require 'site_prism/element_checker'
