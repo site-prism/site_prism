@@ -11,6 +11,11 @@
 
 ### Security
 
+## [main] - Unreleased
+### Changed
+- Increased the minimum capybara version to the latest stable release (v3.40.0) ([luke-hill])
+- Adds in the monkeypatch that is used across various sites to stop the capybara/chrome issue from chrome v158
+
 ## [6.0.1] - 2026-06-25
 ### Fixed
 - `#run_load_validations` was incorrectly resolving / caching `loaded` states for pages and sections, this has now
