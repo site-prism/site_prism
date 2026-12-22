@@ -88,10 +88,10 @@ Then('I can override the wait time using a Capybara.using_wait_time block') do
 end
 
 Then('I am not made to wait to check a nonexistent element for invisibility') do
-  start = Time.new
+  start = Time.now
   @test_site.home.wait_until_nonexistent_element_invisible(wait: lower_bound_delay)
 
-  expect(Time.new - start).to be < upper_bound_delay
+  expect(Time.now - start).to be < upper_bound_delay
 end
 
 Then('an error is thrown when waiting for an element in a vanishing section') do
