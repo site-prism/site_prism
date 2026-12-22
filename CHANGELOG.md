@@ -16,6 +16,7 @@
 - Increased the minimum capybara version to the latest stable release (v3.40.0) ([luke-hill])
 - Adds in the monkeypatch that is used across various sites to stop the capybara/chrome issue from chrome v158
 - Use require_relative for the internal DSL files to speed up gem ([luke-hill])
+- Removed the `base64` runtime dependency, the URL matcher now builds its placeholders from a SHA1 hex digest ([luke-hill])
 
 ## [6.0.1] - 2026-06-25
 ### Fixed
