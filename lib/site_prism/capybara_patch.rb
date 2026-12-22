@@ -9,16 +9,16 @@ module CapybaraPatch
   def execute_cdp(cmd, params = {})
     return super unless cmd == 'Storage.clearDataForOrigin' && params[:origin] == '*'
 
-    super('Network.clearBrowserCookies')
-    return unless params[:storageTypes].include?('local_storage')
+    types = params[:storageTypes].to_s.split(',')
+    super('Network.clearBrowserCookies') if types.delete('cookies')
 
-    origin = resolve_storage_origin
-    return unless origin
-
-    super(cmd, { origin: origin, storageTypes: 'local_storage' })
+    origin = storage_origin
+    super(cmd, params.merge(origin: origin, storageTypes: types.join(','))) if origin && types.any?
   end
 
-  def resolve_storage_origin
+  def storage_origin
+    return Capybara.current_session.server&.base_url unless Capybara.app_host
+
     uri = URI.parse(Capybara.app_host)
     "#{uri.scheme}://#{uri.host}:#{uri.port}"
   end
