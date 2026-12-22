@@ -81,6 +81,16 @@ describe CapybaraPatch do
     end
   end
 
+  context 'when the app_host is a file url' do
+    before { allow(Capybara).to receive(:app_host).and_return('file:///home/user/test_site') }
+
+    it 'only clears cookies, as a file url has no storage origin' do
+      driver.send(:execute_cdp, 'Storage.clearDataForOrigin', params)
+
+      expect(driver.calls).to eq([['Network.clearBrowserCookies', {}]])
+    end
+  end
+
   context 'when there is no server and no app_host' do
     before { allow(Capybara).to receive(:app_host).and_return(nil) }
 

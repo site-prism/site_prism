@@ -20,7 +20,7 @@ module CapybaraPatch
     return Capybara.current_session.server&.base_url unless Capybara.app_host
 
     uri = URI.parse(Capybara.app_host)
-    "#{uri.scheme}://#{uri.host}:#{uri.port}"
+    "#{uri.scheme}://#{uri.host}:#{uri.port}" unless uri.host.to_s.empty?
   end
 end
 
